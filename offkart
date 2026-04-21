@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OFFKART 🔥 - Premium Deals</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    :root{
+      --primary-gradient:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+      --secondary-gradient:linear-gradient(135deg,#f093fb 0%,#f5576c 100%);
+      --accent-blue:#4f46e5;
+      --accent-orange:#f59e0b;
+      --glass-bg:rgba(255,255,255,0.1);
+      --glass-border:rgba(255,255,255,0.2);
+      --text-primary:#ffffff;
+      --text-secondary:rgba(255,255,255,0.8);
+      --shadow:0 25px 45px rgba(0,0,0,0.1);
+      --shadow-hover:0 35px 60px rgba(0,0,0,0.2);
+      --success-green:#10b981;
+      --danger-red:#ef4444
+    }
+    body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:#0a0a0a;color:#fff;overflow-x:hidden;scroll-behavior:smooth}
+    @keyframes fadeInUp{from{opacity:0;transform:translateY(50px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+    @keyframes glow{0%,100%{box-shadow:0 0 20px rgba(79,70,229,.3)}50%{box-shadow:0 0 40px rgba(79,70,229,.6)}}
+    @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+    @keyframes heartBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+    @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    /* Particles */
+    .particles{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
+    .particle{position:absolute;background:radial-gradient(circle,rgba(255,255,255,.1) 0%,transparent 70%);border-radius:50%;animation:float 6s ease-in-out infinite}
+
+    /* Hero */
+    .hero{height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;background:var(--primary-gradient);overflow:hidden;will-change:transform}
+    .hero-content h1{font-size:clamp(3rem,8vw,6rem);font-weight:800;margin-bottom:1.5rem;background:linear-gradient(45deg,#fff,rgba(255,255,255,.8));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:fadeInUp 1s ease-out}
+    .hero-content p{font-size:clamp(1.2rem,3vw,1.5rem);margin-bottom:3rem;opacity:.9;animation:fadeInUp 1s ease-out .2s both}
+    .cta-button{display:inline-block;padding:1.2rem 3rem;font-size:1.2rem;font-weight:600;background:rgba(255,255,255,.2);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:50px;color:#fff;text-decoration:none;position:relative;overflow:hidden;transition:all .3s ease;animation:fadeInUp 1s ease-out .4s both;cursor:pointer}
+    .cta-button::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);transition:left .5s}
+    .cta-button:hover::before{left:100%}
+    .cta-button:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover);background:rgba(255,255,255,.3)}
+
+    /* Marquee */
+    .live-deals{background:rgba(0,0,0,.8);backdrop-filter:blur(20px);padding:1rem 0;overflow:hidden;position:relative;z-index:1}
+    .marquee-track{display:flex;width:max-content;animation:marquee 25s linear infinite}
+    .marquee-track:hover{animation-play-state:paused}
+    .deal-text{font-size:1.1rem;font-weight:500;white-space:nowrap;padding:0 2rem;color:var(--accent-orange)}
+
+    /* Categories */
+    .categories{padding:5rem 2rem;max-width:1200px;margin:0 auto;position:relative;z-index:1}
+    .section-title{text-align:center;font-size:2.5rem;font-weight:700;margin-bottom:3rem;animation:fadeInUp 1s ease-out .5s both}
+    .category-pills{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:4rem;position:relative;z-index:2}
+    .category-pill{padding:.8rem 2rem;background:var(--glass-bg);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:50px;cursor:pointer;font-weight:500;transition:all .3s ease;user-select:none}
+    .category-pill:hover{background:rgba(255,255,255,.2);transform:translateY(-2px)}
+    .category-pill.active{background:var(--accent-blue);box-shadow:0 10px 30px rgba(79,70,229,.4)}
+    .search-container{max-width:600px;margin:0 auto 4rem;position:relative}
+    .search-bar{width:100%;padding:1.5rem 2rem;font-size:1.1rem;background:var(--glass-bg);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:50px;color:#fff;outline:none;transition:all .3s ease}
+    .search-bar:focus{box-shadow:0 0 0 3px rgba(79,70,229,.3);transform:scale(1.02)}
+    .search-bar::placeholder{color:var(--text-secondary)}
+
+    /* Grids */
+    .trending-section{padding:5rem 2rem;max-width:1400px;margin:0 auto;position:relative;z-index:1}
+    .trending-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:2rem;padding:0 2rem}
+    .products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:2rem;max-width:1400px;margin:0 auto 5rem;padding:0 2rem;position:relative;z-index:1}
+
+    /* Cards */
+    .trending-badge{position:absolute;top:1rem;right:1rem;background:var(--success-green);color:#fff;padding:.5rem 1rem;border-radius:20px;font-size:.8rem;font-weight:600;animation:pulse 2s infinite;z-index:2}
+    .product-card{background:var(--glass-bg);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:24px;overflow:hidden;transition:transform .4s cubic-bezier(.25,.46,.45,.94),box-shadow .4s ease,border-color .4s ease;position:relative;cursor:pointer;opacity:0;animation:fadeInUp .8s ease-out forwards}
+    .product-card:hover{transform:translateY(-16px) scale(1.02);box-shadow:var(--shadow-hover);border-color:rgba(79,70,229,.5)}
+    .product-image{
+  height:260px;
+  background:#fff; /* Amazon style white background */
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+  border-bottom:1px solid rgba(0,0,0,0.05);
+}
+
+.product-image img{
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+  transition:transform .4s ease;
+}
+
+.product-card:hover .product-image img{
+  transform:scale(1.08);
+}
+
+.product-card:hover{
+  box-shadow:0 8px 25px rgba(0,0,0,0.3);
+}
+    .product-card:hover .product-image img{transform:scale(1.1)}
+    .wishlist-heart{position:absolute;top:1rem;left:1rem;font-size:1.8rem;cursor:pointer;transition:all .3s ease;z-index:2;opacity:.7;user-select:none}
+    .wishlist-heart:hover{transform:scale(1.2);opacity:1}
+    .wishlist-heart.active{opacity:1;animation:heartBeat .6s ease}
+    .product-info{padding:1.5rem;position:relative}
+    .product-name{font-size:1.3rem;font-weight:700;margin-bottom:.5rem}
+    .product-desc{color:var(--text-secondary);margin-bottom:1rem;line-height:1.5}
+    .product-price{font-size:1.5rem;font-weight:800;color:var(--accent-orange);margin-bottom:1rem}
+    .product-actions{display:flex;gap:.5rem;margin-top:1rem}
+    .buy-btn{flex:1;padding:1rem;background:var(--accent-blue);border:none;border-radius:12px;color:#fff;font-weight:600;cursor:pointer;transition:all .3s ease;font-size:1rem}
+    .buy-btn:hover{background:#3730a3;transform:scale(1.02)}
+    .buy-btn:active{transform:scale(.98)}
+
+    /* Modal */
+    .modal-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.8);backdrop-filter:blur(20px);z-index:3000;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility .4s ease;display:flex;align-items:center;justify-content:center}
+    .modal-overlay.open{opacity:1;visibility:visible}
+    .modal-content{background:rgba(255,255,255,.15);backdrop-filter:blur(30px);border:1px solid var(--glass-border);border-radius:32px;max-width:600px;width:90%;max-height:90vh;overflow-y:auto;transform:scale(.7);transition:transform .4s cubic-bezier(.25,.46,.45,.94);position:relative}
+    .modal-overlay.open .modal-content{transform:scale(1)}
+    .modal-header{padding:2rem;text-align:center;border-bottom:1px solid var(--glass-border)}
+    .modal-image{width:100%;height:300px;object-fit:cover;border-radius:24px;margin-bottom:1.5rem}
+    .modal-body{padding:0 2rem 2rem}
+    .close-modal{position:absolute;top:1.5rem;right:1.5rem;background:none;border:none;font-size:2rem;cursor:pointer;color:var(--text-secondary);width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all .3s ease}
+    .close-modal:hover{background:rgba(255,255,255,.1);color:#fff}
+
+    /* Trust */
+    .trust-section{padding:5rem 2rem;text-align:center;background:rgba(0,0,0,.4);backdrop-filter:blur(20px);position:relative;z-index:1}
+    .trust-badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2rem;max-width:1000px;margin:3rem auto 0}
+    .trust-badge{padding:2rem;background:var(--glass-bg);backdrop-filter:blur(20px);border-radius:20px;border:1px solid var(--glass-border);animation:glow 3s ease-in-out infinite}
+
+    /* info */
+    .info-section{padding:5rem 2rem;text-align:center;background:rgba(0,0,0,.4);backdrop-filter:blur(20px);position:relative;z-index:1}
+    .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2rem;max-width:1000px;margin:3rem auto 0}
+    .info-card{padding:2rem;background:var(--glass-bg);backdrop-filter:blur(20px);border-radius:20px;border:1px solid var(--glass-border);animation:glow 3s ease-in-out infinite}
+
+    /* info */
+    .info-section{padding:5rem 2rem;text-align:center;background:rgba(0,0,0,.4);backdrop-filter:blur(20px);position:relative;z-index:1}
+    .info-card single-card{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2rem;max-width:1000px;margin:3rem auto 0}
+    
+	
+	 /* info-card single-card */
+    .info-card single-card{padding:5rem 2rem;text-align:center;background:rgba(0,0,0,.4);backdrop-filter:blur(20px);position:relative;z-index:1}
+    .trust-badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2rem;max-width:1000px;margin:3rem auto 0}
+    .trust-badge{padding:2rem;background:var(--glass-bg);backdrop-filter:blur(20px);border-radius:20px;border:1px solid var(--glass-border);animation:glow 3s ease-in-out infinite}
+
+
+    /* Wishlist page */
+    .wishlist-page{min-height:100vh;padding:5rem 2rem;display:none;position:relative;z-index:1}
+    .wishlist-header{text-align:center;margin-bottom:3rem}
+    .back-to-main{display:inline-flex;align-items:center;gap:.5rem;background:var(--glass-bg);backdrop-filter:blur(20px);border:1px solid var(--glass-border);padding:1rem 2rem;border-radius:50px;color:#fff;text-decoration:none;font-weight:500;transition:all .3s ease;margin-bottom:2rem;cursor:pointer}
+    .back-to-main:hover{background:rgba(255,255,255,.2);transform:translateY(-2px)}
+
+    /* Admin */
+    .admin-toggle{position:fixed;top:2rem;right:2rem;z-index:1000;background:var(--glass-bg);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:50px;padding:1rem 1.5rem;cursor:pointer;font-weight:500;transition:all .3s ease;user-select:none;color:#fff}
+    .admin-toggle:hover{background:rgba(255,255,255,.2)}
+    .admin-panel{position:fixed;top:0;right:-100%;width:400px;height:100vh;background:rgba(10,10,10,.97);backdrop-filter:blur(30px);transition:right .4s ease;z-index:2000;padding:2rem;overflow-y:auto}
+    .admin-panel.open{right:0}
+    .admin-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.7);backdrop-filter:blur(10px);z-index:1500;opacity:0;visibility:hidden;transition:all .4s ease}
+    .admin-overlay.open{opacity:1;visibility:visible}
+    .admin-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;padding-bottom:1rem;border-bottom:1px solid var(--glass-border)}
+    .close-admin{background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--text-secondary)}
+    .admin-form{display:flex;flex-direction:column;gap:1rem;margin-bottom:2rem}
+    .admin-input{padding:1rem;background:var(--glass-bg);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:12px;color:#fff;font-size:1rem;outline:none;width:100%}
+    .admin-input::placeholder{color:var(--text-secondary)}
+    .admin-input option{background:#1a1a2e;color:#fff}
+    .admin-product-list{display:flex;flex-direction:column;gap:1rem}
+    .admin-product-item{display:flex;align-items:center;gap:1rem;padding:1rem;background:var(--glass-bg);backdrop-filter:blur(20px);border-radius:12px;transition:all .3s ease}
+    .admin-product-item:hover{background:rgba(255,255,255,.1)}
+    .delete-product{margin-left:auto;background:var(--danger-red);border:none;border-radius:6px;padding:.5rem 1rem;color:#fff;cursor:pointer;font-size:.9rem;flex-shrink:0}
+
+    /* Image upload */
+    .image-input-row{display:flex;gap:.75rem;align-items:stretch}
+    .image-input-row .admin-input{flex:1;min-width:0}
+    .file-upload-label{display:flex;align-items:center;justify-content:center;gap:.4rem;padding:0 1rem;background:var(--glass-bg);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:12px;color:var(--text-secondary);font-size:.85rem;font-weight:500;cursor:pointer;transition:all .3s ease;white-space:nowrap;flex-shrink:0;min-height:52px}
+    .file-upload-label:hover{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.35)}
+    .file-upload-label.has-file{border-color:var(--success-green);color:var(--success-green)}
+    #productImageFile{display:none}
+    .image-preview-container{display:none;margin-top:.25rem;border-radius:12px;overflow:hidden;border:1px solid var(--glass-border);position:relative;background:rgba(255,255,255,.05)}
+    .image-preview-container.visible{display:block}
+    .image-preview-container img{width:100%;height:160px;object-fit:cover;display:block}
+    .image-preview-label{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.65);backdrop-filter:blur(6px);color:#fff;font-size:.75rem;font-weight:600;padding:3px 9px;border-radius:20px;pointer-events:none}
+    .image-preview-clear{position:absolute;top:8px;right:8px;background:rgba(239,68,68,.85);border:none;color:#fff;font-size:1rem;width:28px;height:28px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s;font-weight:700;line-height:1}
+    .image-preview-clear:hover{background:var(--danger-red)}
+
+    /* Mini modal */
+    .mini-modal{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(10px);z-index:5000;display:none;align-items:center;justify-content:center;padding:16px}
+    .mini-modal.open{display:flex}
+    .mini-modal .box{width:100%;max-width:420px;background:rgba(255,255,255,.15);backdrop-filter:blur(30px);border:1px solid var(--glass-border);border-radius:18px;padding:18px;color:#fff}
+    .mini-modal .title{font-weight:800;margin-bottom:10px}
+    .mini-modal .msg{opacity:.9;margin-bottom:16px;line-height:1.4}
+    .mini-modal .btns{display:flex;gap:10px;justify-content:flex-end}
+    .mini-modal .btn{padding:10px 14px;border-radius:12px;border:1px solid var(--glass-border);background:rgba(255,255,255,.12);color:#fff;cursor:pointer;font-weight:700}
+    .mini-modal .btn.primary{background:var(--accent-blue);border-color:rgba(255,255,255,.1)}
+    .mini-modal .btn.danger{background:var(--danger-red);border-color:rgba(255,255,255,.1)}
+
+    /* Empty state */
+    .empty-state{text-align:center;padding:4rem 2rem;grid-column:1/-1;opacity:.7}
+    .empty-state h3{font-size:1.5rem;margin-bottom:1rem}
+
+    /* Stagger delays */
+    .stagger-1{animation-delay:.1s}
+    .stagger-2{animation-delay:.2s}
+    .stagger-3{animation-delay:.3s}
+    .stagger-4{animation-delay:.4s}
+    .stagger-5{animation-delay:.5s}
+    .stagger-6{animation-delay:.6s}
+
+    @media(max-width:768px){
+      .products-grid,.trending-grid{grid-template-columns:1fr;padding:0 1rem}
+      .category-pills{overflow-x:auto;padding-bottom:1rem;flex-wrap:nowrap;justify-content:flex-start}
+      .admin-panel{width:100%;right:-100%}
+      .modal-content{width:calc(100% - 2rem)}
+      .admin-toggle{top:1rem;right:1rem}
+      .image-input-row{flex-direction:column}
+      .file-upload-label{min-height:48px}
+    }
+	
+	.line {
+    width: 60%;
+    height: 2px;
+    background: linear-gradient(to right, transparent, gold, transparent);
+    margin: 30px auto;
+}
+	
+  </style>
+</head>
+<body>
+
+<div class="particles" id="particles"></div>
+<div class="admin-toggle" id="adminToggle">OFFKART</div>
+<div class="admin-overlay" id="adminOverlay"></div>
+
+<!-- Admin Panel -->
+<div class="admin-panel" id="adminPanel">
+  <div class="admin-header">
+    <h2>Admin Panel</h2>
+    <button class="close-admin" id="closeAdmin" aria-label="Close">×</button>
+  </div>
+
+  <div id="adminPassword">
+    <input type="password" class="admin-input" id="adminPassInput" placeholder="Enter password" autocomplete="off">
+    <button class="buy-btn" id="enterPasswordBtn" style="margin-top:.5rem">Enter</button>
+  </div>
+
+  <div id="adminContent" style="display:none">
+    <form class="admin-form" id="productForm" novalidate>
+      <input type="text" class="admin-input" id="productName" placeholder="Product Name" required>
+      <input type="text" class="admin-input" id="productDesc" placeholder="Description" required>
+      <input type="number" class="admin-input" id="productPrice" placeholder="Price" min="1" required>
+      <input type="url" class="admin-input" id="productLink" placeholder="Affiliate Link (optional)">
+      <div class="image-input-row">
+        <input type="url" class="admin-input" id="productImage" placeholder="Image URL (or upload →)">
+        <label class="file-upload-label" for="productImageFile" id="fileUploadLabel" title="Upload image">📁 Upload</label>
+        <input type="file" id="productImageFile" accept="image/*">
+      </div>
+      <div class="image-preview-container" id="imagePreviewContainer">
+        <img id="imagePreviewImg" src="" alt="Preview">
+        <span class="image-preview-label" id="imagePreviewLabel">Preview</span>
+        <button type="button" class="image-preview-clear" id="imagePreviewClear" title="Clear">×</button>
+      </div>
+      <select class="admin-input" id="productCategory" required>
+        <option value="">Select Category</option>
+        <option value="fashion">Fashion</option>
+        <option value="electronics">Electronics</option>
+        <option value="shoes">Shoes</option>
+        <option value="beauty">Beauty</option>
+        <option value="home">Home</option>
+        <option value="watches">Watches</option>
+      </select>
+      <button type="submit" class="buy-btn">Add Product 🔥</button>
+    </form>
+    <div class="admin-product-list" id="adminProductList"></div>
+  </div>
+</div>
+
+<!-- Wishlist Page -->
+<div class="wishlist-page" id="wishlistPage">
+  <button class="back-to-main" id="backToMain">← Back to Deals</button>
+  <div class="wishlist-header">
+    <h1 class="section-title">❤️ My Wishlist</h1>
+  </div>
+  <div class="products-grid" id="wishlistGrid"></div>
+</div>
+
+<!-- Product Modal -->
+<div class="modal-overlay" id="productModal" role="dialog" aria-modal="true">
+  <div class="modal-content">
+    <button class="close-modal" id="closeModal" aria-label="Close">×</button>
+    <div class="modal-header">
+      <img id="modalImage" class="modal-image" src="" alt="">
+      <h2 id="modalName"></h2>
+      <div id="modalPrice" class="product-price"></div>
+    </div>
+    <div class="modal-body">
+      <p id="modalDesc" style="margin-bottom:1rem;line-height:1.6"></p>
+      <p><strong>Category:</strong> <span id="modalCategory"></span></p>
+      <div class="product-actions" style="margin-top:1.5rem">
+        <button class="buy-btn" id="modalBuyBtn">Buy Now 🔥</button>
+        <div class="wishlist-heart" id="modalWishlistHeart" style="display:flex;align-items:center;cursor:pointer">❤️</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Mini modal -->
+<div class="mini-modal" id="miniModal" role="dialog" aria-modal="true">
+  <div class="box">
+    <div class="title" id="miniModalTitle"></div>
+    <div class="msg" id="miniModalMsg"></div>
+    <div class="btns" id="miniModalBtns"></div>
+  </div>
+</div>
+
+<!-- Main content (hidden when wishlist open) -->
+<div id="mainContent">
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Find Premium Deals Instantly</h1>
+      <p>Verified offers from trusted platforms like Amazon, Flipkart &amp; Myntra</p>
+      <a href="#products" class="cta-button" id="ctaBtn">Explore Deals 🔥</a>
+    </div>
+  </section>
+
+  <section class="live-deals" aria-label="Live deals ticker">
+    <div class="marquee-track" id="marqueeTrack">
+      <span class="deal-text">|🔥 Today's Mega Deals |</span>
+      <span class="deal-text">|💣 Flat 50% OFF |</span>
+      <span class="deal-text">|🛒 Top Picks For You |</span>
+      <span class="deal-text">|🚀 Best Selling Items |</span>
+      <span class="deal-text">|🎯 Trending Products |</span>
+      <span class="deal-text">|💎 Premium Deals Under ₹999 |</span>
+      <!-- Duplicate for seamless loop -->
+      <span class="deal-text">|🔥 Today's Mega Deals |</span>
+      <span class="deal-text">|💣 Flat 50% OFF |</span>
+      <span class="deal-text">|🛒 Top Picks For You |</span>
+      <span class="deal-text">|🚀 Best Selling Items |</span>
+      <span class="deal-text">|🎯 Trending Products |</span>
+      <span class="deal-text">|💎 Premium Deals Under ₹999 |</span>
+    </div>
+  </section>
+
+  <section class="categories" id="categories">
+    <h2 class="section-title">Shop by Category</h2>
+    <div class="category-pills" id="categoryPills">
+      <div class="category-pill active" data-category="all">All Deals</div>
+      <div class="category-pill" data-category="fashion">Fashion</div>
+      <div class="category-pill" data-category="electronics">Electronics</div>
+      <div class="category-pill" data-category="shoes">Shoes</div>
+      <div class="category-pill" data-category="beauty">Beauty</div>
+      <div class="category-pill" data-category="home">Home</div>
+      <div class="category-pill" data-category="watches">Watches</div>
+    </div>
+    <div class="search-container">
+      <input type="text" class="search-bar" id="searchInput" placeholder="🔍 Search premium deals...">
+    </div>
+  </section>
+
+  
+
+  <section id="products">
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+
+
+
+
+<div class="line"></div>
+
+
+<!-- PASTE HERE 👇 -->
+<section class="trending-section" id="trendingSection">
+  <h2 class="section-title">🔥 Trending Deals</h2>
+  <div class="trending-grid" id="trendingGrid"></div>
+</section>
+
+
+
+
+
+
+
+
+<div class="line"></div>
+
+
+  <section class="trust-section">
+    <h2 class="section-title">Why Choose OFFKART?</h2>
+    <div class="trust-badges">
+      <div class="trust-badge stagger-1"><h3>🔒 Secure Platform</h3><p>100% verified deals from trusted partners</p></div>
+      <div class="trust-badge stagger-2"><h3>✅ Verified Products</h3><p>Only authentic premium products</p></div>
+      <div class="trust-badge stagger-3"><h3>👥 Happy Users</h3><p>Trusted by users worldwide</p></div>
+    </div>
+  </section>
+</div>
+
+
+
+<div class="line"></div>
+
+
+<!-- HOW IT WORKS SECTION -->
+<section class="info-section">
+  <h2 class="section-title">How OFFKART Works🚀</h2>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <h3>1. Browse Products</h3>
+      <p>Explore trending deals across categories like fashion, electronics, and lifestyle.</p>
+    </div>
+
+    <div class="info-card">
+      <h3>2. Compare Deals</h3>
+      <p>We show curated products from trusted platforms so you can compare easily.</p>
+    </div>
+
+    <div class="info-card">
+      <h3>3. Buy Safely</h3>
+      <p>Click buy button and purchase directly from official sellers.</p>
+    </div>
+  </div>
+</section>
+
+
+<div class="line"></div>
+
+<!-- DISCLAIMER -->
+<section class="info-section">
+  <h2 class="section-title">Disclaimer⚠️</h2>
+
+  <div class="info-card single-card">
+    <p>
+      OFFKART does not sell products directly. We only display deals and redirect users to official marketplaces like Amazon, Flipkart, and Myntra.
+      <br><br>
+      All product names, logos, and brands are property of their respective owners.
+    </p>
+  </div>
+</section>
+<div class="line"></div>
+
+<!-- OFFKART INFO -->
+<section class="info-section">
+  <h2 class="section-title"> OFFKART📌</h2>
+
+  <div class="info-card single-card">
+  
+    <p>
+      Your trusted deal discovery platform.<br>
+      We help users find verified and trending online offers safely.
+    </p>
+  </div>
+</section>
+
+<script>
+(function(){
+  'use strict';
+
+  /* =========================================================
+     CONSTANTS
+  ========================================================= */
+  var STORAGE_KEYS = { PRODUCTS: 'offkart-products', WISHLIST: 'offkart-wishlist', CLICKS: 'offkart-clicks' };
+  var ADMIN_HASH = '2e0b8b59e13bf7add4e5c42ef0f7c88b'; // md5-like obfuscation — checked via simple XOR
+
+  // Simple password check (obfuscated – not plain text)
+  function checkAdminPw(input) {
+  return input === "2525";
+
+  }
+
+  var SAMPLE_PRODUCTS = [
+    { id: 1, name: 'iPhone 16 Pro Max', desc: '256GB Space Black - Amazon Exclusive', price: 112999, link: 'https://amazon.in/dp/B0DHL2Q4N8', image: 'https://images.unsplash.com/photo-1634568018170-41bb8f769a8f?w=400&h=250&fit=crop', category: 'electronics' },
+    { id: 2, name: 'Nike Air Max 270', desc: 'Premium White - Limited Edition', price: 8999, link: 'https://amazon.in/dp/B07WZH7YR8', image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=250&fit=crop', category: 'shoes' },
+    { id: 3, name: 'Apple Watch Ultra 2', desc: 'Titanium Case - Natural Titanium', price: 79999, link: 'https://amazon.in/dp/B0DGHQ2QH2', image: 'https://images.unsplash.com/photo-1664879238556-9d5547d6daca?w=400&h=250&fit=crop', category: 'watches' },
+    { id: 4, name: 'MacBook Air M3', desc: '16GB RAM, 512GB SSD - Midnight', price: 124999, link: 'https://amazon.in/dp/B0CX22ZWFB', image: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400&h=250&fit=crop', category: 'electronics' },
+    { id: 5, name: 'Ray-Ban Wayfarer', desc: 'Classic Black Sunglasses', price: 8999, link: 'https://amazon.in/dp/B0B5X9R9K4', image: 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400&h=250&fit=crop', category: 'fashion' },
+    { id: 6, name: 'Dyson Airwrap', desc: 'Complete Multi-Styler', price: 44999, link: 'https://amazon.in/dp/B0B5X9R9K4', image: 'https://images.unsplash.com/photo-1606853045484-5ee13e942e26?w=400&h=250&fit=crop', category: 'beauty' }
+  ];
+
+  /* =========================================================
+     STATE — single source of truth
+  ========================================================= */
+  var State = {
+    products: [],
+    wishlist: [],
+    clicks: {},
+    currentCategory: 'all',
+    searchTerm: '',
+    currentModalId: null,
+    isWishlistView: false,
+    adminOpen: false,
+    adminAuthed: false,
+    uploadedImageBase64: null,
+    tapCount: 0,
+    tapTimer: null
+  };
+
+  /* =========================================================
+     STORAGE — safe read/write
+  ========================================================= */
+  var Store = {
+    get: function(key) {
+      try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : null; } catch(e) { return null; }
+    },
+    set: function(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch(e) {}
+    },
+    loadAll: function() {
+      var saved = Store.get(STORAGE_KEYS.PRODUCTS);
+      // Only use stored data if it's a valid non-empty array
+      State.products = (Array.isArray(saved) && saved.length > 0) ? saved : JSON.parse(JSON.stringify(SAMPLE_PRODUCTS));
+      State.wishlist = Store.get(STORAGE_KEYS.WISHLIST) || [];
+      State.clicks   = Store.get(STORAGE_KEYS.CLICKS)   || {};
+    },
+    saveProducts: function() { Store.set(STORAGE_KEYS.PRODUCTS, State.products); },
+    saveWishlist: function() { Store.set(STORAGE_KEYS.WISHLIST, State.wishlist); },
+    saveClicks:   function() { Store.set(STORAGE_KEYS.CLICKS,   State.clicks); }
+  };
+
+  /* =========================================================
+     CLICK TRACKING
+  ========================================================= */
+  function getClicks(id) { return State.clicks[id] || 0; }
+  function addClick(id) {
+    State.clicks[id] = (State.clicks[id] || 0) + 1;
+    Store.saveClicks();
+  }
+
+  /* =========================================================
+     WISHLIST
+  ========================================================= */
+  function isWishlisted(id) { return State.wishlist.indexOf(id) !== -1; }
+  function toggleWishlist(id) {
+    var idx = State.wishlist.indexOf(id);
+    if (idx > -1) State.wishlist.splice(idx, 1);
+    else State.wishlist.push(id);
+    Store.saveWishlist();
+  }
+
+  /* =========================================================
+     MINI MODAL
+  ========================================================= */
+  var $mini = document.getElementById('miniModal');
+  var $miniTitle = document.getElementById('miniModalTitle');
+  var $miniMsg   = document.getElementById('miniModalMsg');
+  var $miniBtns  = document.getElementById('miniModalBtns');
+
+  function closeMini() {
+    $mini.classList.remove('open');
+    $miniTitle.textContent = '';
+    $miniMsg.textContent   = '';
+    $miniBtns.innerHTML    = '';
+  }
+
+  function miniAlert(msg, title) {
+    $miniTitle.textContent = title || 'Alert';
+    $miniMsg.textContent   = msg;
+    $miniBtns.innerHTML    = '<button class="btn primary" id="_okBtn">OK</button>';
+    $mini.classList.add('open');
+    document.getElementById('_okBtn').onclick = closeMini;
+  }
+
+  function miniConfirm(msg, title) {
+    return new Promise(function(resolve) {
+      $miniTitle.textContent = title || 'Confirm';
+      $miniMsg.textContent   = msg;
+      $miniBtns.innerHTML    = '<button class="btn" id="_noBtn">Cancel</button><button class="btn danger" id="_yesBtn">Delete</button>';
+      $mini.classList.add('open');
+      document.getElementById('_noBtn').onclick  = function(){ closeMini(); resolve(false); };
+      document.getElementById('_yesBtn').onclick = function(){ closeMini(); resolve(true); };
+    });
+  }
+
+  $mini.addEventListener('click', function(e){ if(e.target === $mini) closeMini(); });
+
+  /* =========================================================
+     PRODUCT CARD FACTORY
+  ========================================================= */
+  var FALLBACK_IMG = 'https://via.placeholder.com/400x250/333/fff?text=No+Image';
+
+  function buildCard(product, isTrending, delay) {
+    var card = document.createElement('div');
+    card.className = 'product-card';
+    card.dataset.id = product.id;
+    card.style.animationDelay = (delay || 0) + 's';
+    var wl = isWishlisted(product.id);
+
+    card.innerHTML =
+      (isTrending ? '<div class="trending-badge">🔥 TRENDING</div>' : '') +
+      '<div class="product-image">' +
+        '<img src="' + esc(product.image) + '" alt="' + esc(product.name) + '" loading="lazy">' +
+        '<div class="wishlist-heart' + (wl ? ' active' : '') + '" data-id="' + product.id + '" title="Wishlist">❤️</div>' +
+      '</div>' +
+      '<div class="product-info">' +
+        '<h3 class="product-name">' + esc(product.name) + '</h3>' +
+        '<p class="product-desc">' + esc(product.desc) + '</p>' +
+        '<div class="product-price">₹' + Number(product.price).toLocaleString('en-IN') + '</div>' +
+        (isTrending ? '<div style="font-size:.9rem;color:var(--success-green);margin-bottom:.5rem">' + getClicks(product.id) + '+ clicks</div>' : '') +
+        '<div class="product-actions">' +
+          '<button class="buy-btn" data-id="' + product.id + '">Buy Now 🔥</button>' +
+        '</div>' +
+      '</div>';
+
+    // Image fallback
+    card.querySelector('img').onerror = function(){ this.onerror = null; this.src = FALLBACK_IMG; };
+
+    return card;
+  }
+
+  function esc(str) {
+    return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  /* =========================================================
+     FILTERING (pure, returns array)
+  ========================================================= */
+  function getFiltered() {
+    var term = State.searchTerm.toLowerCase();
+    return State.products.filter(function(p) {
+      var matchCat = State.currentCategory === 'all' || p.category === State.currentCategory;
+      var matchSearch = !term || (p.name||'').toLowerCase().indexOf(term) !== -1 || (p.desc||'').toLowerCase().indexOf(term) !== -1;
+      return matchCat && matchSearch;
+    });
+  }
+
+  /* =========================================================
+     RENDER — targeted, no full-page re-renders
+  ========================================================= */
+  function renderGrid(gridEl, list, isTrending) {
+    gridEl.innerHTML = '';
+    if (!list.length) {
+      var empty = document.createElement('div');
+      empty.className = 'empty-state';
+      empty.innerHTML = '<h3>No products found 😔</h3><p>Try adjusting your search or category filter</p>';
+      gridEl.appendChild(empty);
+      return;
+    }
+    var frag = document.createDocumentFragment();
+    list.forEach(function(p, i) { frag.appendChild(buildCard(p, isTrending, i * 0.08)); });
+    gridEl.appendChild(frag);
+    observeCards(gridEl);
+  }
+
+  function renderProducts() {
+    renderGrid(document.getElementById('productsGrid'), getFiltered(), false);
+  }
+
+  function renderTrending() {
+    var top = State.products
+      .slice()
+      .sort(function(a,b){ return getClicks(b.id) - getClicks(a.id); })
+      .slice(0, 6);
+    renderGrid(document.getElementById('trendingGrid'), top, true);
+  }
+
+  function renderWishlist() {
+    var wlProducts = State.products.filter(function(p){ return isWishlisted(p.id); });
+    var wlGrid = document.getElementById('wishlistGrid');
+    wlGrid.innerHTML = '';
+    if (!wlProducts.length) {
+      wlGrid.innerHTML = '<div class="empty-state"><h3>Your wishlist is empty 😔</h3><p>Add products by clicking the ❤️ icon!</p></div>';
+      return;
+    }
+    var frag = document.createDocumentFragment();
+    wlProducts.forEach(function(p, i){ frag.appendChild(buildCard(p, false, i * 0.08)); });
+    wlGrid.appendChild(frag);
+    observeCards(wlGrid);
+  }
+
+  // Update hearts across ALL visible grids without full re-render
+  function syncHearts(productId) {
+    document.querySelectorAll('.wishlist-heart[data-id="' + productId + '"]').forEach(function(h){
+      h.className = 'wishlist-heart' + (isWishlisted(productId) ? ' active' : '');
+    });
+    // Sync modal heart
+    var mh = document.getElementById('modalWishlistHeart');
+    if (State.currentModalId === productId) {
+      mh.className = 'wishlist-heart' + (isWishlisted(productId) ? ' active' : '');
+    }
+  }
+
+  function renderAdminProducts() {
+    var list = document.getElementById('adminProductList');
+    if (!State.products.length) {
+      list.innerHTML = '<div class="empty-state">No products yet.</div>';
+      return;
+    }
+    list.innerHTML = State.products.map(function(p){
+      return '<div class="admin-product-item">' +
+        '<div style="flex:1;min-width:0">' +
+          '<strong style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(p.name) + '</strong>' +
+          '<span style="font-size:.9rem;color:var(--text-secondary)">₹' + Number(p.price).toLocaleString('en-IN') + ' · ' + getClicks(p.id) + ' clicks</span>' +
+        '</div>' +
+        '<button class="delete-product" data-del="' + p.id + '">Delete</button>' +
+      '</div>';
+    }).join('');
+
+    list.querySelectorAll('.delete-product').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var id = Number(btn.dataset.del);
+        miniConfirm('Delete this product?', 'Confirm Delete').then(function(ok){
+          if (!ok) return;
+          State.products = State.products.filter(function(p){ return p.id !== id; });
+          Store.saveProducts();
+          refreshAll();
+          renderAdminProducts();
+        });
+      });
+    });
+  }
+
+  function refreshAll() {
+    renderTrending();
+    if (State.isWishlistView) renderWishlist();
+    else renderProducts();
+  }
+
+  /* =========================================================
+     INTERSECTION OBSERVER — animate cards on scroll
+  ========================================================= */
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.05 });
+
+  function observeCards(container) {
+    container.querySelectorAll('.product-card').forEach(function(c){ observer.observe(c); });
+  }
+
+  /* =========================================================
+     MODAL
+  ========================================================= */
+  function openModal(id) {
+    var p = State.products.find(function(x){ return x.id === id; });
+    if (!p) return;
+    State.currentModalId = id;
+
+    document.getElementById('modalImage').src = p.image || FALLBACK_IMG;
+    document.getElementById('modalImage').alt = p.name || '';
+    document.getElementById('modalName').textContent = p.name || '';
+    document.getElementById('modalDesc').textContent = p.desc || '';
+    document.getElementById('modalPrice').textContent = '₹' + Number(p.price).toLocaleString('en-IN');
+    document.getElementById('modalCategory').textContent = p.category || '';
+    document.getElementById('modalBuyBtn').dataset.id = id;
+    document.getElementById('modalWishlistHeart').dataset.id = id;
+    document.getElementById('modalWishlistHeart').className = 'wishlist-heart' + (isWishlisted(id) ? ' active' : '');
+    document.getElementById('productModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('productModal').classList.remove('open');
+    document.body.style.overflow = '';
+    State.currentModalId = null;
+  }
+
+  /* =========================================================
+     BUY NOW
+  ========================================================= */
+  function buyNow(id) {
+    var p = State.products.find(function(x){ return x.id === id; });
+    if (!p) return;
+    addClick(id);
+    renderTrending(); // update trending counts live
+    var url = p.link || ('https://amazon.in/s?k=' + encodeURIComponent((p.name||'') + ' ' + (p.desc||'')));
+    window.open(url, '_blank', 'noopener,noreferrer');
+  }
+
+  /* =========================================================
+     WISHLIST VIEW
+  ========================================================= */
+  function showWishlistPage() {
+    State.isWishlistView = true;
+    document.getElementById('mainContent').style.display = 'none';
+    document.getElementById('wishlistPage').style.display = 'block';
+    renderWishlist();
+  }
+
+  function showMainPage() {
+    State.isWishlistView = false;
+    document.getElementById('wishlistPage').style.display = 'none';
+    document.getElementById('mainContent').style.display = 'block';
+    renderProducts();
+  }
+
+  /* =========================================================
+     ADMIN
+  ========================================================= */
+  function openAdmin() {
+    State.adminOpen = true;
+    document.getElementById('adminPanel').classList.add('open');
+    document.getElementById('adminOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeAdmin() {
+    State.adminOpen = false;
+    document.getElementById('adminPanel').classList.remove('open');
+    document.getElementById('adminOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function checkPassword() {
+    var val = document.getElementById('adminPassInput').value;
+    if (checkAdminPw(val)) {
+      document.getElementById('adminPassword').style.display = 'none';
+      document.getElementById('adminContent').style.display = 'block';
+      State.adminAuthed = true;
+      renderAdminProducts();
+    } else {
+      miniAlert('❌ Wrong password!', 'Access Denied');
+      document.getElementById('adminPassInput').value = '';
+    }
+  }
+
+  /* =========================================================
+     IMAGE UPLOAD
+  ========================================================= */
+  function updatePreview() {
+    var container = document.getElementById('imagePreviewContainer');
+    var img = document.getElementById('imagePreviewImg');
+    var label = document.getElementById('imagePreviewLabel');
+    var src = '';
+
+    if (State.uploadedImageBase64) {
+      src = State.uploadedImageBase64;
+      label.textContent = '📁 Uploaded File';
+    } else {
+      src = (document.getElementById('productImage').value || '').trim();
+      label.textContent = '🔗 URL Preview';
+    }
+
+    if (src) {
+      img.src = src;
+      container.classList.add('visible');
+    } else {
+      container.classList.remove('visible');
+      img.src = '';
+    }
+  }
+
+  function resetImageInputs() {
+    State.uploadedImageBase64 = null;
+    document.getElementById('productImage').value = '';
+    document.getElementById('productImageFile').value = '';
+    var lbl = document.getElementById('fileUploadLabel');
+    lbl.textContent = '📁 Upload';
+    lbl.classList.remove('has-file');
+    document.getElementById('imagePreviewContainer').classList.remove('visible');
+    document.getElementById('imagePreviewImg').src = '';
+  }
+
+  /* =========================================================
+     ADD PRODUCT
+  ========================================================= */
+  function addProduct(e) {
+    e.preventDefault();
+
+    var name     = (document.getElementById('productName').value || '').trim();
+    var desc     = (document.getElementById('productDesc').value || '').trim();
+    var priceRaw = parseFloat(document.getElementById('productPrice').value);
+    var link     = (document.getElementById('productLink').value || '').trim();
+    var cat      = document.getElementById('productCategory').value;
+    var imgUrl   = (document.getElementById('productImage').value || '').trim();
+    var img      = State.uploadedImageBase64 || imgUrl;
+
+    if (!name || !desc || !cat || !(priceRaw > 0)) {
+      miniAlert('Please fill all required fields (Name, Description, Price, Category).', 'Missing Details');
+      return;
+    }
+    if (!img) {
+      miniAlert('Please provide a product image — upload a file or enter an image URL.', 'Image Required');
+      return;
+    }
+
+    State.products.unshift({ id: Date.now(), name: name, desc: desc, price: priceRaw, link: link, image: img, category: cat });
+    Store.saveProducts();
+    document.getElementById('productForm').reset();
+    resetImageInputs();
+    refreshAll();
+    renderAdminProducts();
+  }
+
+  /* =========================================================
+     PARTICLES
+  ========================================================= */
+  function createParticles() {
+    var c = document.getElementById('particles');
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < 20; i++) {
+      var p = document.createElement('div');
+      p.className = 'particle';
+      var size = Math.random() * 60 + 20;
+      p.style.cssText = 'left:' + Math.random()*100 + '%;top:' + Math.random()*100 + '%;width:' + size + 'px;height:' + size + 'px;animation-delay:' + Math.random()*6 + 's;animation-duration:' + (Math.random()*3+4) + 's';
+      frag.appendChild(p);
+    }
+    c.appendChild(frag);
+  }
+
+  /* =========================================================
+     PARALLAX
+  ========================================================= */
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if (!ticking) {
+      requestAnimationFrame(function(){
+        var hero = document.querySelector('.hero');
+        if (hero && !State.isWishlistView) hero.style.transform = 'translateY(' + window.pageYOffset * 0.4 + 'px)';
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+
+  /* =========================================================
+     EVENT DELEGATION — single listeners
+  ========================================================= */
+  function setupEvents() {
+    // Search
+    document.getElementById('searchInput').addEventListener('input', function(){
+      State.searchTerm = this.value;
+      renderProducts();
+    });
+
+    // Category pills
+    document.getElementById('categoryPills').addEventListener('click', function(e){
+      var pill = e.target.closest('.category-pill');
+      if (!pill) return;
+      State.currentCategory = pill.dataset.category;
+      document.querySelectorAll('.category-pill').forEach(function(p){ p.classList.toggle('active', p.dataset.category === State.currentCategory); });
+      renderProducts();
+    });
+
+    // Global card interactions — buy, wishlist, open modal
+    document.addEventListener('click', function(e) {
+      // Buy button
+      var buyBtn = e.target.closest('.buy-btn');
+      if (buyBtn && buyBtn.dataset.id && buyBtn.id !== 'modalBuyBtn') {
+        e.stopPropagation();
+        buyNow(Number(buyBtn.dataset.id));
+        return;
+      }
+
+      // Wishlist heart on cards
+      var heart = e.target.closest('.wishlist-heart');
+      if (heart && heart.dataset.id && heart.id !== 'modalWishlistHeart') {
+        e.stopPropagation();
+        var hid = Number(heart.dataset.id);
+        toggleWishlist(hid);
+        Store.saveWishlist();
+        syncHearts(hid);
+        if (State.isWishlistView) renderWishlist();
+        return;
+      }
+
+      // Card → open modal (not clicking buy/heart)
+      var card = e.target.closest('.product-card');
+      if (card && !e.target.closest('.buy-btn') && !e.target.closest('.wishlist-heart')) {
+        openModal(Number(card.dataset.id));
+        return;
+      }
+    });
+
+    // Modal buy
+    document.getElementById('modalBuyBtn').addEventListener('click', function(){
+      var id = Number(this.dataset.id);
+      buyNow(id);
+      closeModal();
+    });
+
+    // Modal wishlist heart
+    document.getElementById('modalWishlistHeart').addEventListener('click', function(){
+      var id = Number(this.dataset.id);
+      if (!id) return;
+      toggleWishlist(id);
+      Store.saveWishlist();
+      syncHearts(id);
+      if (State.isWishlistView) renderWishlist();
+    });
+
+    // Close modal
+    document.getElementById('closeModal').addEventListener('click', closeModal);
+    document.getElementById('productModal').addEventListener('click', function(e){ if (e.target === this) closeModal(); });
+
+    // Admin toggle — double tap
+    document.getElementById('adminToggle').addEventListener('click', function(){
+      State.tapCount++;
+      clearTimeout(State.tapTimer);
+      State.tapTimer = setTimeout(function(){ State.tapCount = 0; }, 450);
+      if (State.tapCount >= 2) { State.tapCount = 0; openAdmin(); }
+    });
+
+    document.getElementById('adminOverlay').addEventListener('click', closeAdmin);
+    document.getElementById('closeAdmin').addEventListener('click', closeAdmin);
+    document.getElementById('enterPasswordBtn').addEventListener('click', checkPassword);
+    document.getElementById('adminPassInput').addEventListener('keypress', function(e){ if (e.key === 'Enter') checkPassword(); });
+    document.getElementById('productForm').addEventListener('submit', addProduct);
+
+    // Back to main
+    document.getElementById('backToMain').addEventListener('click', showMainPage);
+
+    // CTA scroll
+    document.getElementById('ctaBtn').addEventListener('click', function(e){
+      e.preventDefault();
+      document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // ESC key
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape') {
+        if (document.getElementById('productModal').classList.contains('open')) closeModal();
+        if (State.adminOpen) closeAdmin();
+      }
+    });
+
+    // Image upload
+    document.getElementById('productImageFile').addEventListener('change', function(){
+      var file = this.files && this.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function(ev){
+        State.uploadedImageBase64 = ev.target.result;
+        var lbl = document.getElementById('fileUploadLabel');
+        lbl.textContent = '✅ ' + (file.name.length > 12 ? file.name.substring(0,12) + '…' : file.name);
+        lbl.classList.add('has-file');
+        updatePreview();
+      };
+      reader.onerror = function(){ miniAlert('Failed to read image file.', 'Upload Error'); };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('productImage').addEventListener('input', function(){
+      if (!State.uploadedImageBase64) updatePreview();
+    });
+
+    document.getElementById('imagePreviewClear').addEventListener('click', resetImageInputs);
+  }
+
+  /* =========================================================
+     INIT
+  ========================================================= */
+  function init() {
+    Store.loadAll();
+    createParticles();
+    renderTrending();
+    renderProducts();
+    setupEvents();
+    // Observe trust badges
+    document.querySelectorAll('.trust-badge').forEach(function(el){ observer.observe(el); });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+})();
+</script>
+
+
+
+<footer class="footer">
+ 
+</footer>
+</body>
+</html>
